@@ -212,6 +212,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 <script>
 const CONFIG = {
   contact: { email: "gwadapro66@outlook.fr", phone: "06 11 50 28 46", whatsapp: "33611502846" },
+  stripeDeposit: { charmant: "", etoile: "", voyage: "" },
   stripe: {
     charmant: "https://buy.stripe.com/6oU4gyfAVgYqdsCbVB3ZK04",
     etoile: "https://buy.stripe.com/bJe9AS3Sd4bE74ebVB3ZK05",
@@ -337,12 +338,13 @@ APTS.forEach(a => {
       </label>
       <div class="summary">
         <div><span>Séjour</span><span data-nights>—</span></div>
-        <div><span>Caution, restituée 7 jours après le départ</span><span>${fmt(a.deposit)}</span></div>
+        <div><span>Caution, encaissée à la réservation</span><span>${fmt(a.deposit)}</span></div>
         <div class="total"><span>Total séjour</span><span data-total>—</span></div>
       </div>
       <button class="btn" type="submit">Réserver</button>
       <div class="msg" data-msg></div>
-      <p class="note">Paiement sécurisé par Stripe. Sur la page de paiement, indiquez le nombre de nuits comme quantité. Le séjour doit être intégralement réglé avant l'entrée dans le logement ; la caution est restituée sous 7 jours après le départ.</p>
+      ${CONFIG.stripeDeposit[a.id] ? `<a class="btn ghost" style="width:100%;margin-top:.6rem" href="${CONFIG.stripeDeposit[a.id]}" target="_blank" rel="noopener">Régler la caution (${fmt(a.deposit)})</a>` : ""}
+      <p class="note">Paiement sécurisé par Stripe. Sur la page de paiement, indiquez le nombre de nuits comme quantité. Le séjour doit être intégralement réglé avant l'entrée dans le logement ; la caution est encaissée à la réservation puis restituée sous 7 jours après le départ.</p>
     </form>
   </div>`;
   aptsBox.appendChild(s);
