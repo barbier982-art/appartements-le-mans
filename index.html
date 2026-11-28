@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les Appartements du Mans — Location courte durée</title>
+<title>Les Appartements des 24 heures du Mans — Location courte durée cosy proche gare et circuit des 24 Heures</title>
 <meta name="description" content="Trois appartements de charme au Mans, en location courte durée. Réservation et paiement en ligne.">
 <style>
 :root{
@@ -153,7 +153,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
   <div class="wrap">
     <p class="eyebrow">Le Mans · Location courte durée</p>
     <h1>Trois appartements, une même adresse au Mans</h1>
-    <p class="lead">Le Charmant, L'Étoile et Le Voyage : des logements soignés, prêts à vous accueillir pour un week-end, un déplacement ou quelques semaines.</p>
+    <p class="lead">Le Charmant, L'Étoile et Le Voyage : des logements rénové et entierements équipés avec emplacements au calme proche des commerces,restaurants, des transports en commun, des universités et des lieux touristiques, prêts à vous accueillir pour un week-end, un déplacement ou quelques semaines.</p>
     <div class="hero-actions">
       <a class="btn gold" href="#logements">Voir les logements</a>
       <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.6)" href="#contact">Nous contacter</a>
@@ -166,7 +166,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
     <div class="sec-head">
       <p class="eyebrow">Les logements</p>
       <h2>Trois atmosphères, un seul standard</h2>
-      <p>Chaque appartement dispose de sa cuisine équipée, de sa salle d'eau et du linge de lit. Réservez directement, sans frais de plateforme.</p>
+      <p>Chaque appartement dispose de sa cuisine équipée, de sa salle d'eau, de sa tv et de son linge de lit. Réservez directement, sans frais de plateforme.</p>
     </div>
     <div class="cards" id="cards"></div>
   </div>
@@ -202,7 +202,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 
 <footer class="site">
   <div class="wrap">
-    <span>© <span id="year"></span> Les Appartements du Mans</span>
+    <span>© <span id="year"></span> Les Appartements des 24 heures du Mans</span>
     <span>Le Mans, Sarthe</span>
   </div>
 </footer>
@@ -211,7 +211,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 
 <script>
 const CONFIG = {
-  contact: { email: "", phone: "", whatsapp: "" },
+  contact: { email: "gwadapro66@outlook.fr", phone: "06 11 50 28 46", whatsapp: "06 11 50 28 46" },
   stripe: { charmant: "", etoile: "", voyage: "" },
   minNights: 1
 };
@@ -224,7 +224,7 @@ const APTS = [
     surface: "46 m²",
     tagline: "Le plus spacieux des trois",
     intro: "Un séjour traversant, un vrai coin salon et une cuisine ouverte : Le Charmant est l'appartement à choisir pour un séjour confortable au Mans.",
-    desc: "Le salon s'ouvre sur une cuisine équipée, avec table à manger pour quatre personnes. Canapé en cuir, tapis chiné et meubles en bois donnent à la pièce une ambiance chaleureuse. La salle d'eau dispose d'une douche à l'italienne et d'un grand meuble vasque.",
+    desc: "Le salon s'ouvre sur une cuisine équipée, avec table à manger pour quatre personnes. Canapé lit, tapis chiné et meubles en bois donnent à la pièce une ambiance chaleureuse. La salle d'eau dispose d'une douche à l'italienne et d'un grand meuble vasque.",
     amenities: ["Cuisine équipée (plaques, micro-ondes, réfrigérateur)","Bouilloire et vaisselle","Table à manger 4 personnes","Canapé et télévision","Salle d'eau avec douche","Chauffage","Linge de lit et serviettes fournis","Wi-Fi"],
     photos: [
       {src:"photos/charmant-1.jpg", alt:"Séjour et cuisine ouverte du Charmant"},
@@ -238,9 +238,9 @@ const APTS = [
     id: "etoile",
     name: "L'Étoile",
     price: 65,
-    surface: "",
-    tagline: "Le studio fonctionnel",
-    intro: "Un studio compact et bien pensé, avec cuisine équipée et salle d'eau récente : l'essentiel, sans compromis.",
+    surface: "17 m2",
+    tagline: "Sous les toits",
+    intro: "Un studio compact et bien penséUne chambre sous les toits, avec cuisine équipée et salle d'eau récente : l'essentiel, sans compromis.",
     desc: "La kitchenette aligne plaques, évier, réfrigérateur et micro-ondes, avec toute la vaisselle nécessaire. Le coin nuit et le séjour partagent un même espace lumineux, prolongé par une salle d'eau avec douche et meuble vasque en bois.",
     amenities: ["Kitchenette équipée (plaques, micro-ondes, réfrigérateur)","Machine à café","Vaisselle et ustensiles","Télévision","Salle d'eau avec douche","Chauffage","Linge de lit et serviettes fournis","Wi-Fi"],
     photos: [
@@ -255,9 +255,9 @@ const APTS = [
     id: "voyage",
     name: "Le Voyage",
     price: 65,
-    surface: "",
-    tagline: "Sous les toits",
-    intro: "Une chambre sous les toits, calme et lumineuse, avec sa salle d'eau privative : parfait pour une escale au Mans.",
+    surface: "17 m2",
+    tagline: "Le studio fonctionnel",
+    intro: "Un studio compact et bien pensé, calme et lumineuse, avec sa salle d'eau privative : parfait pour une escale au Mans.",
     desc: "Le lit double fait face à la fenêtre de toit, avec une table et un coin lecture. La salle d'eau, habillée de boiseries blanches, dispose d'une douche et d'un meuble vasque en bois clair.",
     amenities: ["Lit double","Table et espace repas","Télévision","Salle d'eau avec douche","Chauffage","Linge de lit et serviettes fournis","Wi-Fi"],
     photos: [
