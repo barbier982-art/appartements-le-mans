@@ -212,7 +212,11 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:
 <script>
 const CONFIG = {
   contact: { email: "", phone: "", whatsapp: "" },
-  stripe: { charmant: "", etoile: "", voyage: "" },
+  stripe: {
+    charmant: "https://buy.stripe.com/6oU4gyfAVgYqdsCbVB3ZK04",
+    etoile: "https://buy.stripe.com/bJe9AS3Sd4bE74ebVB3ZK05",
+    voyage: "https://buy.stripe.com/4gM14m1K5eQifAKaRx3ZK06"
+  },
   minNights: 1
 };
 
@@ -334,7 +338,7 @@ APTS.forEach(a => {
       </div>
       <button class="btn" type="submit">Réserver</button>
       <div class="msg" data-msg></div>
-      <p class="note">Paiement sécurisé par Stripe. Aucun frais de plateforme.</p>
+      <p class="note">Paiement sécurisé par Stripe. Sur la page de paiement, indiquez le nombre de nuits comme quantité.</p>
     </form>
   </div>`;
   aptsBox.appendChild(s);
@@ -384,7 +388,9 @@ APTS.forEach(a => {
     const link = CONFIG.stripe[a.id];
     const total = n * a.price;
     if(link){
-      window.location.href = link;
+      msg.className="msg show";
+      msg.textContent = `Séjour de ${n} nuit(s) — total ${fmt(total)}. Redirection vers le paiement sécurisé : indiquez ${n} en quantité.`;
+      setTimeout(() => { window.location.href = link; }, 1200);
     }else{
       msg.className="msg show";
       msg.textContent = `Séjour de ${n} nuit(s) — total ${fmt(total)}. Le paiement en ligne sera activé à la mise en ligne du site.`;
