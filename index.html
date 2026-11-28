@@ -226,6 +226,7 @@ const APTS = [
     name: "Le Charmant",
     price: 90,
     capacity: 4,
+    deposit: 550,
     surface: "46 m²",
     tagline: "Le plus spacieux des trois",
     intro: "Un vrai deux-pièces au Mans : chambre séparée, séjour lumineux et terrasse plantée pour les beaux jours.",
@@ -245,6 +246,7 @@ const APTS = [
     name: "L'Étoile",
     price: 65,
     capacity: 2,
+    deposit: 400,
     surface: "",
     tagline: "Le studio fonctionnel",
     intro: "Un studio compact et bien pensé, avec cuisine équipée et salle d'eau récente : l'essentiel, sans compromis.",
@@ -265,6 +267,7 @@ const APTS = [
     name: "Le Voyage",
     price: 65,
     capacity: 2,
+    deposit: 400,
     surface: "",
     tagline: "Le studio chaleureux",
     intro: "Un studio chaleureux avec cuisine ouverte et salle d'eau récente : l'essentiel, sans compromis.",
@@ -316,7 +319,7 @@ APTS.forEach(a => {
     </div>
     <div>
       <h2>${a.name}</h2>
-      <div class="sub">${a.surface ? a.surface + " · " : ""}jusqu'à ${a.capacity} personnes · ${fmt(a.price)} la nuit</div>
+      <div class="sub">${a.surface ? a.surface + " · " : ""}jusqu'à ${a.capacity} personnes · ${fmt(a.price)} la nuit · caution ${fmt(a.deposit)}</div>
       <p>${a.desc}</p>
       <ul class="amenities">${a.amenities.map(x=>`<li>${x}</li>`).join("")}</ul>
     </div>
@@ -334,11 +337,12 @@ APTS.forEach(a => {
       </label>
       <div class="summary">
         <div><span>Séjour</span><span data-nights>—</span></div>
-        <div class="total"><span>Total</span><span data-total>—</span></div>
+        <div><span>Caution, restituée 7 jours après le départ</span><span>${fmt(a.deposit)}</span></div>
+        <div class="total"><span>Total séjour</span><span data-total>—</span></div>
       </div>
       <button class="btn" type="submit">Réserver</button>
       <div class="msg" data-msg></div>
-      <p class="note">Paiement sécurisé par Stripe. Sur la page de paiement, indiquez le nombre de nuits comme quantité.</p>
+      <p class="note">Paiement sécurisé par Stripe. Sur la page de paiement, indiquez le nombre de nuits comme quantité. Le séjour doit être intégralement réglé avant l'entrée dans le logement ; la caution est restituée sous 7 jours après le départ.</p>
     </form>
   </div>`;
   aptsBox.appendChild(s);
