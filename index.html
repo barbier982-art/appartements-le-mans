@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Appartements du Mans — Location courte durée</title>
+<meta name="description" content="Trois appartements de charme au Mans, en location courte durée. Réservation et paiement en ligne.">
+<style>
+:root{
+  --cream:#F8F4EC; --sand:#EFE6D6; --ink:#1E2A24; --green:#2E4A3A;
+  --green-d:#22382C; --gold:#B08D4F; --muted:#6E7671; --line:#E2D9C9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0 0 .4em}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1}
+h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 1rem}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;color:var(--gold);margin-bottom:.8rem}
+
+/* HEADER */
+header.site{position:sticky;top:0;z-index:50;background:rgba(248,244,236,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.9rem 0}
+.brand{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.02em}
+.brand span{color:var(--gold)}
+nav.main{display:flex;gap:1.8rem;font-size:.9rem;letter-spacing:.04em}
+nav.main a{opacity:.8}
+nav.main a:hover{opacity:1;color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:.85rem 1.6rem;border-radius:2px;
+  font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;border:0;cursor:pointer;
+  transition:background .2s ease,transform .2s ease;text-align:center}
+.btn:hover{background:var(--green-d);transform:translateY(-1px)}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green);padding:.7rem 1.3rem}
+.btn.sm{padding:.6rem 1.1rem;font-size:.78rem}
+@media(max-width:760px){nav.main{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;
+  background:#2b3630 url("photos/charmant-1.jpg") center/cover no-repeat;color:#fff}
+.hero:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,30,24,.25) 0%,rgba(20,30,24,.15) 40%,rgba(20,30,24,.78) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:4.5rem 0 3.5rem}
+.hero h1{max-width:16ch;color:#fff}
+.hero p.lead{max-width:44ch;color:rgba(255,255,255,.9);font-size:1.05rem}
+.hero .eyebrow{color:#E4C98F}
+.hero-actions{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* SECTION */
+.section{padding:5rem 0}
+.section.tight{padding:3.5rem 0}
+.sec-head{max-width:56ch;margin-bottom:2.6rem}
+.sec-head p{color:var(--muted)}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:box-shadow .25s ease,transform .25s ease}
+.card:hover{box-shadow:0 18px 40px -22px rgba(30,42,36,.45);transform:translateY(-3px)}
+.card .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .thumb img{transform:scale(1.04)}
+.card .body{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;flex:1}
+.card .meta{display:flex;gap:.9rem;align-items:baseline;color:var(--muted);font-size:.85rem;margin-bottom:.7rem}
+.card .price{color:var(--green);font-weight:600;font-size:1rem}
+.card p{font-size:.94rem;color:var(--muted);margin-bottom:1.2rem}
+.card .more{margin-top:auto;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+/* APARTMENT */
+.apt{padding:4.5rem 0;border-top:1px solid var(--line)}
+.apt:nth-of-type(even){background:#FBF8F2}
+.apt-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:3.2rem;align-items:start}
+@media(max-width:960px){.apt-grid{grid-template-columns:1fr;gap:2rem}}
+.gallery .main-img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--sand);cursor:zoom-in}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.6rem}
+.thumbs img{aspect-ratio:1/1;object-fit:cover;cursor:pointer;opacity:.75;transition:opacity .2s}
+.thumbs img:hover,.thumbs img.active{opacity:1}
+.apt h2{margin-bottom:.2rem}
+.apt .sub{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;margin-bottom:1.2rem}
+.amenities{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.2rem;font-size:.92rem}
+.amenities li{padding-left:1.1rem;position:relative;color:#3b463f}
+.amenities li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--gold);border-radius:50%}
+
+/* BOOKING */
+.book{background:#fff;border:1px solid var(--line);padding:1.6rem;position:sticky;top:96px}
+@media(max-width:960px){.book{position:static}}
+.book h3{font-size:1.15rem;margin-bottom:.2rem}
+.book .price-line{color:var(--muted);font-size:.9rem;margin-bottom:1.2rem}
+.book .price-line strong{color:var(--green);font-size:1.1rem}
+.field{display:block;margin-bottom:.85rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{display:block;width:100%;margin-top:.35rem;padding:.7rem .8rem;border:1px solid var(--line);
+  background:var(--cream);font-size:1rem;color:var(--ink);font-family:inherit;border-radius:2px}
+.field input:focus,.field select:focus{outline:2px solid rgba(176,141,79,.35);border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.summary{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem;font-size:.92rem}
+.summary div{display:flex;justify-content:space-between;padding:.25rem 0;color:var(--muted)}
+.summary div.total{color:var(--ink);font-weight:600;font-size:1.05rem;padding-top:.6rem}
+.book .btn{width:100%;margin-top:1rem}
+.book .note{font-size:.76rem;color:var(--muted);margin:.8rem 0 0;line-height:1.5}
+.msg{display:none;margin-top:.9rem;padding:.75rem .85rem;font-size:.85rem;background:#FDF3E0;border-left:3px solid var(--gold)}
+.msg.show{display:block}
+.msg.err{background:#FBEAEA;border-left-color:#B4483C}
+
+/* BAND */
+.band{background:var(--green);color:#fff;padding:4rem 0}
+.band .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:860px){.band .wrap{grid-template-columns:1fr}}
+.band h2{color:#fff}
+.band p{color:rgba(255,255,255,.78)}
+.band .points{display:grid;gap:1rem}
+.band .point{border-left:1px solid rgba(255,255,255,.25);padding-left:1rem}
+.band .point strong{display:block;font-family:Georgia,serif;font-size:1.05rem}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.contact a.line{display:block;padding:.7rem 0;border-bottom:1px solid var(--line);color:var(--green)}
+
+footer.site{background:#1B2620;color:rgba(255,255,255,.6);padding:2.2rem 0;font-size:.82rem}
+footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(15,22,18,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:3vw}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;object-fit:contain}
+.lightbox .close{position:absolute;top:1.2rem;right:1.4rem;color:#fff;font-size:2rem;background:none;border:0;cursor:pointer;line-height:1}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="#top">Les Appartements <span>du Mans</span></a>
+    <nav class="main">
+      <a href="#logements">Les logements</a>
+      <a href="#ville">Le Mans</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn sm" href="#logements">Réserver</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Le Mans · Location courte durée</p>
+    <h1>Trois appartements, une même adresse au Mans</h1>
+    <p class="lead">Le Charmant, L'Étoile et Le Voyage : des logements soignés, prêts à vous accueillir pour un week-end, un déplacement ou quelques semaines.</p>
+    <div class="hero-actions">
+      <a class="btn gold" href="#logements">Voir les logements</a>
+      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.6)" href="#contact">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="logements">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Les logements</p>
+      <h2>Trois atmosphères, un seul standard</h2>
+      <p>Chaque appartement dispose de sa cuisine équipée, de sa salle d'eau et du linge de lit. Réservez directement, sans frais de plateforme.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<div id="apts"></div>
+
+<section class="band" id="ville">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Le Mans</p>
+      <h2>Une ville d'Art et d'Histoire</h2>
+      <p>Célèbre pour les 24 Heures et sa Cité Plantagenêt, Le Mans se rejoint en TGV depuis Paris en un peu moins d'une heure. Nos appartements vous placent au plus près du centre pour profiter de la ville à pied.</p>
+    </div>
+    <div class="points">
+      <div class="point"><strong>Les 24 Heures</strong><span>Le circuit et ses animations tout au long de l'année.</span></div>
+      <div class="point"><strong>La Cité Plantagenêt</strong><span>Ruelles pavées, remparts gallo-romains et cathédrale Saint-Julien.</span></div>
+      <div class="point"><strong>À moins d'une heure de Paris</strong><span>Accès direct en TGV depuis Montparnasse.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Une question avant de réserver ?</h2>
+      <p>Écrivez-nous pour un séjour longue durée, une arrivée tardive ou un besoin particulier : nous répondons rapidement.</p>
+    </div>
+    <div id="contact-box"></div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year"></span> Les Appartements du Mans</span>
+    <span>Le Mans, Sarthe</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><button class="close" aria-label="Fermer">×</button><img alt=""></div>
+
+<script>
+const CONFIG = {
+  contact: { email: "", phone: "", whatsapp: "" },
+  stripe: { charmant: "", etoile: "", voyage: "" },
+  minNights: 1
+};
+
+const APTS = [
+  {
+    id: "charmant",
+    name: "Le Charmant",
+    price: 90,
+    surface: "46 m²",
+    tagline: "Le plus spacieux des trois",
+    intro: "Un séjour traversant, un vrai coin salon et une cuisine ouverte : Le Charmant est l'appartement à choisir pour un séjour confortable au Mans.",
+    desc: "Le salon s'ouvre sur une cuisine équipée, avec table à manger pour quatre personnes. Canapé en cuir, tapis chiné et meubles en bois donnent à la pièce une ambiance chaleureuse. La salle d'eau dispose d'une douche à l'italienne et d'un grand meuble vasque.",
+    amenities: ["Cuisine équipée (plaques, micro-ondes, réfrigérateur)","Bouilloire et vaisselle","Table à manger 4 personnes","Canapé et télévision","Salle d'eau avec douche","Chauffage","Linge de lit et serviettes fournis","Wi-Fi"],
+    photos: [
+      {src:"photos/charmant-1.jpg", alt:"Séjour et cuisine ouverte du Charmant"},
+      {src:"photos/charmant-2.jpg", alt:"Coin salon avec canapé en cuir"},
+      {src:"photos/charmant-3.jpg", alt:"Cuisine équipée du Charmant"},
+      {src:"photos/charmant-4.jpg", alt:"Plan du Charmant"}
+    ],
+    blocked: []
+  },
+  {
+    id: "etoile",
+    name: "L'Étoile",
+    price: 65,
+    surface: "",
+    tagline: "Le studio fonctionnel",
+    intro: "Un studio compact et bien pensé, avec cuisine équipée et salle d'eau récente : l'essentiel, sans compromis.",
+    desc: "La kitchenette aligne plaques, évier, réfrigérateur et micro-ondes, avec toute la vaisselle nécessaire. Le coin nuit et le séjour partagent un même espace lumineux, prolongé par une salle d'eau avec douche et meuble vasque en bois.",
+    amenities: ["Kitchenette équipée (plaques, micro-ondes, réfrigérateur)","Machine à café","Vaisselle et ustensiles","Télévision","Salle d'eau avec douche","Chauffage","Linge de lit et serviettes fournis","Wi-Fi"],
+    photos: [
+      {src:"photos/etoile-1.jpg", alt:"Kitchenette du studio L'Étoile"},
+      {src:"photos/etoile-2.jpg", alt:"Rangement et coin café"},
+      {src:"photos/etoile-3.jpg", alt:"Salle d'eau avec douche"},
+      {src:"photos/etoile-4.jpg", alt:"Plan du studio L'Étoile"}
+    ],
+    blocked: []
+  },
+  {
+    id: "voyage",
+    name: "Le Voyage",
+    price: 65,
+    surface: "",
+    tagline: "Sous les toits",
+    intro: "Une chambre sous les toits, calme et lumineuse, avec sa salle d'eau privative : parfait pour une escale au Mans.",
+    desc: "Le lit double fait face à la fenêtre de toit, avec une table et un coin lecture. La salle d'eau, habillée de boiseries blanches, dispose d'une douche et d'un meuble vasque en bois clair.",
+    amenities: ["Lit double","Table et espace repas","Télévision","Salle d'eau avec douche","Chauffage","Linge de lit et serviettes fournis","Wi-Fi"],
+    photos: [
+      {src:"photos/voyage-1.jpg", alt:"Chambre sous les toits du Voyage"},
+      {src:"photos/voyage-2.jpg", alt:"Salle d'eau du Voyage"}
+    ],
+    blocked: []
+  }
+];
+
+/* ---------- rendu ---------- */
+const fmt = n => new Intl.NumberFormat("fr-FR").format(n) + " €";
+const cards = document.getElementById("cards");
+const aptsBox = document.getElementById("apts");
+
+APTS.forEach((a, i) => {
+  const c = document.createElement("article");
+  c.className = "card";
+  c.innerHTML = `
+    <a class="thumb" href="#${a.id}"><img src="${a.photos[0].src}" alt="${a.photos[0].alt}" loading="${i? 'lazy':'eager'}"></a>
+    <div class="body">
+      <div class="meta">${a.surface ? `<span>${a.surface}</span>` : ""}<span class="price">${fmt(a.price)} / nuit</span></div>
+      <h3>${a.name}</h3>
+      <p>${a.intro}</p>
+      <a class="more" href="#${a.id}">Découvrir →</a>
+    </div>`;
+  cards.appendChild(c);
+});
+
+APTS.forEach(a => {
+  const s = document.createElement("section");
+  s.className = "apt";
+  s.id = a.id;
+  s.innerHTML = `
+  <div class="wrap apt-grid">
+    <div>
+      <div class="gallery">
+        <img class="main-img" src="${a.photos[0].src}" alt="${a.photos[0].alt}">
+        <div class="thumbs">
+          ${a.photos.map((p,j)=>`<img src="${p.src}" alt="${p.alt}" class="${j===0?'active':''}" data-full="${p.src}">`).join("")}
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>${a.name}</h2>
+      <div class="sub">${a.surface ? a.surface + " · " : ""}à partir de ${fmt(a.price)} la nuit</div>
+      <p>${a.desc}</p>
+      <ul class="amenities">${a.amenities.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:2.5rem">
+    <form class="book" data-id="${a.id}">
+      <h3>Réserver ${a.name}</h3>
+      <p class="price-line"><strong>${fmt(a.price)}</strong> / nuit</p>
+      <div class="two">
+        <label class="field">Arrivée<input type="date" name="in" required></label>
+        <label class="field">Départ<input type="date" name="out" required></label>
+      </div>
+      <label class="field">Voyageurs
+        <select name="guests"><option>1</option><option>2</option><option selected>2</option><option>3</option><option>4</option></select>
+      </label>
+      <div class="summary">
+        <div><span>Séjour</span><span data-nights>—</span></div>
+        <div class="total"><span>Total</span><span data-total>—</span></div>
+      </div>
+      <button class="btn" type="submit">Réserver</button>
+      <div class="msg" data-msg></div>
+      <p class="note">Paiement sécurisé par Stripe. Aucun frais de plateforme.</p>
+    </form>
+  </div>`;
+  aptsBox.appendChild(s);
+
+  // galerie
+  const main = s.querySelector(".main-img");
+  s.querySelectorAll(".thumbs img").forEach(t => {
+    t.addEventListener("click", () => {
+      main.src = t.dataset.full;
+      main.alt = t.alt;
+      s.querySelectorAll(".thumbs img").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+    });
+  });
+  main.addEventListener("click", () => openLightbox(main.src));
+
+  // réservation
+  const form = s.querySelector("form.book");
+  const inEl = form.elements["in"], outEl = form.elements["out"];
+  const nEl = form.querySelector("[data-nights]"), tEl = form.querySelector("[data-total]");
+  const msg = form.querySelector("[data-msg]");
+  const today = new Date(); today.setHours(0,0,0,0);
+  const iso = d => d.toISOString().slice(0,10);
+  inEl.min = iso(today);
+  outEl.min = iso(today);
+
+  function nights(){ 
+    if(!inEl.value || !outEl.value) return 0;
+    const d = (new Date(outEl.value) - new Date(inEl.value)) / 86400000;
+    return d > 0 ? Math.round(d) : 0;
+  }
+  function refresh(){
+    const n = nights();
+    nEl.textContent = n ? `${n} nuit${n>1?'s':''} × ${fmt(a.price)}` : "—";
+    tEl.textContent = n ? fmt(n * a.price) : "—";
+    outEl.min = inEl.value || iso(today);
+    msg.className = "msg"; msg.textContent = "";
+  }
+  inEl.addEventListener("change", refresh);
+  outEl.addEventListener("change", refresh);
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const n = nights();
+    if(!n){ msg.className="msg err show"; msg.textContent="Merci de choisir une date d'arrivée et une date de départ valides."; return; }
+    if(n < CONFIG.minNights){ msg.className="msg err show"; msg.textContent=`Le séjour minimum est de ${CONFIG.minNights} nuit(s).`; return; }
+    const link = CONFIG.stripe[a.id];
+    const total = n * a.price;
+    if(link){
+      window.location.href = link;
+    }else{
+      msg.className="msg show";
+      msg.textContent = `Séjour de ${n} nuit(s) — total ${fmt(total)}. Le paiement en ligne sera activé à la mise en ligne du site.`;
+    }
+  });
+});
+
+/* contact */
+const cb = document.getElementById("contact-box");
+const lines = [];
+if(CONFIG.contact.phone) lines.push(`<a class="line" href="tel:${CONFIG.contact.phone.replace(/\s/g,'')}">${CONFIG.contact.phone}</a>`);
+if(CONFIG.contact.whatsapp) lines.push(`<a class="line" href="https://wa.me/${CONFIG.contact.whatsapp.replace(/\D/g,'')}">WhatsApp</a>`);
+if(CONFIG.contact.email) lines.push(`<a class="line" href="mailto:${CONFIG.contact.email}">${CONFIG.contact.email}</a>`);
+cb.innerHTML = lines.length ? lines.join("") : `<p style="color:var(--muted)">Coordonnées à compléter.</p>`;
+
+/* lightbox */
+const lb = document.getElementById("lightbox");
+const lbImg = lb.querySelector("img");
+function openLightbox(src){ lbImg.src = src; lb.classList.add("open"); }
+lb.addEventListener("click", () => lb.classList.remove("open"));
+document.addEventListener("keydown", e => { if(e.key === "Escape") lb.classList.remove("open"); });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
