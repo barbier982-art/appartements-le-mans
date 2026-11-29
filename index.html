@@ -340,15 +340,20 @@ APTS.forEach(a => {
       <label class="field">Voyageurs
         <select name="guests">${Array.from({length:a.capacity},(_,k)=>`<option value="${k+1}"${k+1===Math.min(2,a.capacity)?' selected':''}>${k+1}</option>`).join("")}</select>
       </label>
+      <div class="two">
+        <label class="field">Nom<input type="text" name="name" autocomplete="name" required></label>
+        <label class="field">Téléphone<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label class="field">E-mail<input type="email" name="email" autocomplete="email" required></label>
       <div class="summary">
         <div><span>Séjour</span><span data-nights>—</span></div>
-        <div><span>Caution, encaissée à la réservation</span><span>${fmt(a.deposit)}</span></div>
+        <div><span>Caution, à la confirmation</span><span>${fmt(a.deposit)}</span></div>
         <div class="total"><span>Total séjour</span><span data-total>—</span></div>
       </div>
-      <button class="btn" type="submit">Réserver</button>
+      <button class="btn" type="submit">Envoyer ma demande</button>
       <div class="msg" data-msg></div>
-      ${CONFIG.stripeDeposit[a.id] ? `<a class="btn ghost" style="width:100%;margin-top:.6rem" href="${CONFIG.stripeDeposit[a.id]}" target="_blank" rel="noopener">Régler la caution (${fmt(a.deposit)})</a>` : ""}
-      <p class="note">Paiement sécurisé par Stripe. Sur la page de paiement, indiquez le nombre de nuits comme quantité. Le séjour doit être intégralement réglé avant l'entrée dans le logement ; la caution est encaissée à la réservation puis restituée sous 7 jours après le départ, après vérification du logement ; elle peut être retenue en tout ou partie en cas de dégât constaté.</p>
+      <div data-confirm style="display:none"></div>
+      <p class="note">Demande sans engagement et sans paiement : nous confirmons la disponibilité sous 24 h, puis vous recevez un lien sécurisé pour régler le séjour et la caution. Le séjour doit être intégralement réglé avant l'entrée dans le logement ; la caution est restituée sous 7 jours après le départ, après vérification du logement, et peut être retenue en tout ou partie en cas de dégât constaté.</p>
     </form>
   </div>`;
   aptsBox.appendChild(s);
@@ -390,21 +395,41 @@ APTS.forEach(a => {
   inEl.addEventListener("change", refresh);
   outEl.addEventListener("change", refresh);
 
+  const esc = v => String(v||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const dfr = v => { const d = v.split("-"); return d.length===3 ? d[2]+"."+d[1]+"."+d[0] : v; };
+
   form.addEventListener("submit", e => {
     e.preventDefault();
     const n = nights();
     if(!n){ msg.className="msg err show"; msg.textContent="Merci de choisir une date d'arrivée et une date de départ valides."; return; }
     if(n < CONFIG.minNights){ msg.className="msg err show"; msg.textContent=`Le séjour minimum est de ${CONFIG.minNights} nuit(s).`; return; }
-    const link = CONFIG.stripe[a.id];
     const total = n * a.price;
-    if(link){
-      msg.className="msg show";
-      msg.textContent = `Séjour de ${n} nuit(s) — total ${fmt(total)}. Redirection vers le paiement sécurisé : indiquez ${n} en quantité.`;
-      setTimeout(() => { window.location.href = link; }, 1200);
-    }else{
-      msg.className="msg show";
-      msg.textContent = `Séjour de ${n} nuit(s) — total ${fmt(total)}. Le paiement en ligne sera activé à la mise en ligne du site.`;
-    }
+    const guests = form.elements["guests"].value;
+    const name = form.elements["name"].value.trim();
+    const phone = form.elements["phone"].value.trim();
+    const email = form.elements["email"].value.trim();
+    const txt = [
+      "Demande de réservation — " + a.name,
+      "Arrivée : " + dfr(inEl.value),
+      "Départ : " + dfr(outEl.value),
+      n + " nuit" + (n>1?"s":"") + " — " + guests + " voyageur" + (guests>1?"s":""),
+      "Total séjour : " + fmt(total) + " + caution " + fmt(a.deposit),
+      "Nom : " + name,
+      "Téléphone : " + phone,
+      "E-mail : " + email
+    ].join("\n");
+    const wa = "https://wa.me/" + String(CONFIG.contact.whatsapp).replace(/\D/g,"") + "?text=" + encodeURIComponent(txt);
+    const mail = "mailto:" + CONFIG.contact.email + "?subject=" + encodeURIComponent("Demande de réservation — " + a.name) + "&body=" + encodeURIComponent(txt);
+    const box = form.querySelector("[data-confirm]");
+    box.style.display = "block";
+    box.innerHTML = '<div class="msg show">Demande prête : envoyez-la par WhatsApp ou par e-mail.</div>'
+      + '<p style="font-size:.95rem;white-space:pre-line;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;margin:.6rem 0">' + esc(txt) + '</p>'
+      + '<a class="btn" style="width:100%" href="' + wa + '" target="_blank" rel="noopener">Envoyer par WhatsApp</a>'
+      + '<a class="btn ghost" style="width:100%;margin-top:.5rem" href="' + mail + '">Envoyer par e-mail</a>'
+      + '<p class="note">Tant que vous n\'avez pas envoyé, la demande n\'est pas transmise. Réponse sous 24 h, aucun paiement à cette étape.</p>';
+    msg.className="msg show";
+    msg.textContent = "Séjour de " + n + " nuit(s) — " + fmt(total) + ", caution " + fmt(a.deposit) + ". Aucun paiement à cette étape.";
+    box.scrollIntoView({behavior:"smooth", block:"center"});
   });
 });
 
