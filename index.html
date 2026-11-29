@@ -348,7 +348,7 @@ APTS.forEach(a => {
       <button class="btn" type="submit">Réserver</button>
       <div class="msg" data-msg></div>
       ${CONFIG.stripeDeposit[a.id] ? `<a class="btn ghost" style="width:100%;margin-top:.6rem" href="${CONFIG.stripeDeposit[a.id]}" target="_blank" rel="noopener">Régler la caution (${fmt(a.deposit)})</a>` : ""}
-      <p class="note">Paiement sécurisé par Stripe. Sur la page de paiement, indiquez le nombre de nuits comme quantité. Le séjour doit être intégralement réglé avant l'entrée dans le logement ; la caution est encaissée à la réservation puis restituée sous 7 jours après le départ.</p>
+      <p class="note">Paiement sécurisé par Stripe. Sur la page de paiement, indiquez le nombre de nuits comme quantité. Le séjour doit être intégralement réglé avant l'entrée dans le logement ; la caution est encaissée à la réservation puis restituée sous 7 jours après le départ, après vérification du logement ; elle peut être retenue en tout ou partie en cas de dégât constaté.</p>
     </form>
   </div>`;
   aptsBox.appendChild(s);
