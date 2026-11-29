@@ -419,7 +419,7 @@ APTS.forEach(a => {
       "E-mail : " + email
     ].join("\n");
     const wa = "https://wa.me/" + String(CONFIG.contact.whatsapp).replace(/\D/g,"") + "?text=" + encodeURIComponent(txt);
-    const mail = "mailto:" + CONFIG.contact.email + "?subject=" + encodeURIComponent("Demande de réservation — " + a.name) + "&body=" + encodeURIComponent(txt);
+    const mail = "mailto:" + CONFIG.contact.email + "?cc=wb.barber@twinmail.io&subject=" + encodeURIComponent("Demande de réservation — " + a.name) + "&body=" + encodeURIComponent(txt);
     const box = form.querySelector("[data-confirm]");
     box.style.display = "block";
     box.innerHTML = '<div class="msg show">Demande prête : envoyez-la par WhatsApp ou par e-mail.</div>'
